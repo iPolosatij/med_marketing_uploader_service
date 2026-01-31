@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container login-container">
+    <div class="header">
+        <h1><i class="fas fa-cloud-upload-alt"></i> File Upload Service</h1>
+        <p>Система управления файлами</p>
+    </div>
+    
+    <div class="content">
+        <form id="loginForm" onsubmit="login(event)">
+            <div class="form-group">
+                <label for="username"><i class="fas fa-user"></i> Логин</label>
+                <input type="text" id="username" name="username" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password"><i class="fas fa-lock"></i> Пароль</label>
+                <input type="password" id="password" name="password" class="form-control" required>
+            </div>
+            
+            <button type="submit" class="btn btn-block">
+                <i class="fas fa-sign-in-alt"></i> Войти
+            </button>
+        </form>
+        
+        <div id="loginAlert" style="margin-top: 20px;"></div>
+    </div>
+</div>
+
+<script>
+async function login(event) {
+    event.preventDefault();
+    
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const submitBtn = event.target.querySelector('button');
+    const originalText = submitBtn.innerHTML;
+    
+    try {
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Вход...';
+        submitBtn.disabled = true;
+        
+        // Создаем FormData для отправки данных
+        const formData = new FormData();
+        formData.append('username', username);
+        formData.append('password', password);
+        
+        const response = await fetch('/api/users/login', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+            localStorage.setItem('token', result.access_token);
+            window.location.href = '/';
+        } else {
+            showAlert(result.detail || 'Неверный логин или пароль', 'error');
+        }
+    } catch (error) {
+        console.error('Login error:', error);
+        showAlert('Ошибка соединения', 'error');
+    } finally {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }
+}
+
+function showAlert(message, type) {
+    const alertDiv = document.getElementById('loginAlert');
+    alertDiv.innerHTML = `
+        <div class="alert alert-${type}">
+            ${message}
+        </div>
+    `;
+}
+</script>
+{% endblock %}

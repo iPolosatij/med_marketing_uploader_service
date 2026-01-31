@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block content %}
+<button id="logoutBtn" class="logout-btn">
+    <i class="fas fa-sign-out-alt"></i> Выйти
+</button>
+
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-cloud-upload-alt"></i> File Upload Service</h1>
+        <p>Добро пожаловать, <span id="username">Пользователь</span></p>
+    </div>
+    
+    <div class="content">
+        <div class="nav-tabs">
+            <div class="tab active" data-tab="upload">Загрузка файлов</div>
+            <div class="tab" data-tab="files">Мои файлы</div>
+            <div class="tab admin-only" data-tab="users" style="display: none;">Пользователи</div>
+        </div>
+        
+        <!-- Вкладка загрузки файлов -->
+        <div id="uploadTab" class="tab-content active">
+            <div class="upload-section">
+                <h3><i class="fas fa-file-pdf"></i> Загрузка PDF</h3>
+                <form id="pdfForm">
+                    <div class="form-group">
+                        <label for="pdfKeyWord">Ключевое слово для PDF</label>
+                        <input type="text" id="pdfKeyWord" name="key_word" class="form-control" required 
+                               placeholder="Введите ключевое слово (например: manual_2024)">
+                    </div>
+                    
+                    <div class="upload-box">
+                        <label for="pdfFile" class="upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <div>Нажмите для выбора PDF файла</div>
+                            <div class="file-info">Максимальный размер: 10MB</div>
+                        </label>
+                        <input type="file" id="pdfFile" name="file" accept=".pdf" required>
+                        <div id="pdfPreview" class="file-info"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">
+                        <i class="fas fa-upload"></i> Загрузить PDF
+                    </button>
+                </form>
+            </div>
+            
+            <div class="upload-section">
+                <h3><i class="fas fa-image"></i> Загрузка изображения</h3>
+                <form id="imageForm">
+                    <div class="form-group">
+                        <label for="imageKeyWord">Ключевое слово для изображения</label>
+                        <input type="text" id="imageKeyWord" name="key_word" class="form-control" required 
+                               placeholder="Введите ключевое слово (например: profile_picture)">
+                    </div>
+                    
+                    <div class="upload-box">
+                        <label for="imageFile" class="upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <div>Нажмите для выбора изображения</div>
+                            <div class="file-info">JPG, PNG, GIF, BMP, WEBP (макс. 10MB)</div>
+                        </label>
+                        <input type="file" id="imageFile" name="file" accept=".jpg,.jpeg,.png,.gif,.bmp,.webp" required>
+                        <div id="imagePreview" class="file-info"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">
+                        <i class="fas fa-upload"></i> Загрузить изображение
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Вкладка моих файлов -->
+        <div id="filesTab" class="tab-content">
+            <h3><i class="fas fa-folder"></i> Мои файлы</h3>
+            <div id="filesList">
+                <div class="alert">Загрузка файлов...</div>
+            </div>
+        </div>
+        
+        <!-- Вкладка пользователей (только для админа) -->
+        <div id="usersTab" class="tab-content">
+            <h3><i class="fas fa-users"></i> Управление пользователями</h3>
+            
+            <div class="upload-section">
+                <h4><i class="fas fa-user-plus"></i> Создать нового пользователя</h4>
+                <form id="createUserForm">
+                    <div class="form-group">
+                        <label for="newUsername">Логин пользователя</label>
+                        <input type="text" id="newUsername" name="username" class="form-control" required 
+                               placeholder="Введите логин">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newPassword">Пароль</label>
+                        <input type="password" id="newPassword" name="password" class="form-control" required 
+                               placeholder="Введите пароль">
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        <i class="fas fa-plus"></i> Создать пользователя
+                    </button>
+                </form>
+            </div>
+            
+            <h4><i class="fas fa-list"></i> Список пользователей</h4>
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>Логин</th>
+                        <th>Роль</th>
+                        <th>Дата создания</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="usersList">
+                    <tr>
+                        <td colspan="4">Загрузка...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./database:/app/database
+      - ./app:/app/app
+      - ./templates:/app/templates
+      - ./static:/app/static
+    environment:
+      - DATABASE_URL=sqlite:///./database/test.db
+      - SECRET_KEY=your-secret-key-change-in-production
+    restart: unless-stopped
