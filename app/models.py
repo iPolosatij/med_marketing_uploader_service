@@ -12,13 +12,13 @@ class User(Base):
     is_admin = Column(Integer, default=0)  # 0 - обычный пользователь, 1 - админ
     created_at = Column(DateTime, default=datetime.utcnow)
     
-    files = relationship("UserFile", back_populates="user")
+    files = relationship("UserFile", back_populates="user", cascade="all, delete-orphan")
 
 class UserFile(Base):
     __tablename__ = "user_files"
     
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     file_type = Column(String, nullable=False)  # "pdf" или "image"
     filename = Column(String, nullable=False)
     key_word = Column(String, nullable=False)
